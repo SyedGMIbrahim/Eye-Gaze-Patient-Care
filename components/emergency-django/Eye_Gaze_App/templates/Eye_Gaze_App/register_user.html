@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        {%csrf_token%}
+            <form action="url_to_views.py" method="POST">
+                <label for="usernames">
+                    Username :
+                </label>
+                <input type="text" id="usernames" placeholder="enter username">
+                <br></br>
+                <label for="passwords">
+                    Password:
+                </label>
+                <input type="text" id="passwords" placeholder="enter password">
+                <label>if already signed up click below</label>
+                <input type="submit" value="login">
+            </form>
+    </body>
+</html>

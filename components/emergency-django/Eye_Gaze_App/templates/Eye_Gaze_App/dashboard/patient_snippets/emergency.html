@@ -1,0 +1,24 @@
+{% if patient_list|length == 0 %}
+<div>
+    All Patients are out of risk
+</div>
+{% else %}
+{% for pat in patient_list %}
+<p>
+---------start of next user -------------
+User_id:{{pat.0}}<br></br>
+Time:{{pat.1}}<br></br>
+Prediction:{{pat.2}}<br></br>
+Confidence Score:{{pat.3}}<br></p>
+Severity:{{pat.4}}<br></br>
+Alert status:{{pat.5}}<br></br>
+Response Status:{{pat.6}}<br></br>
+-----end of user {{pat.0}}------------
+<br></br>
+</p>
+{% endfor %}
+{% endif %}
+<form action="{% url 'Eye_Gaze_App:func_logout' %}",method='POST'>
+    {% csrf_token %}
+    <input type="Submit" value="logout">
+</form>

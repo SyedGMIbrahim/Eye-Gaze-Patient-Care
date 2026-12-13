@@ -1,0 +1,10 @@
+{% extends 'Eye_Gaze_App\base.html' %}
+{% block content %}
+<div hx-get="{% url 'Eye_Gaze_App:process_dashboard' %}"
+hx-trigger="every 3s"
+hx-swap="innerHTML"
+>
+#--------for first time rendering that is when rendered through login page request(in context of this project)--------
+{% include "Eye_Gaze_App\dashboard\patient_snippets\emergency.html" %}
+</div>
+{% endblock %}

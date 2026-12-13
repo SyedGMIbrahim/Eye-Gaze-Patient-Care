@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            PLEASE LOGIN YOURSELF
+        </title>
+        <body>
+            {% if stat == 1 %}
+            <p>
+                Incorrect username or password
+            </p>
+            {%endif%}
+            <form action="{% url 'Eye_Gaze_App:login_func' %}" method="POST">
+                {% csrf_token %}
+                <label for="username">enter the username : </label>
+                <input type="text" name="username">
+                <br></br>
+                <label for="password">enter the password: </label>
+                <input type="text" name="password">
+                <br></br>
+                <input type="submit" value="log in"> 
+            </form>
+        </body>
+    </head>
+</html>

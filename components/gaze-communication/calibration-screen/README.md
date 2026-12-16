@@ -35,8 +35,10 @@ py -m pip install -r requirements.txt
 
 ## Run
 
+From this folder:
+
 ```
-py stage2_user_profiles.py
+python "calibration screen mdp.py"
 ```
 
 If the model download fails, download `face_landmarker.task` manually (the link is printed in

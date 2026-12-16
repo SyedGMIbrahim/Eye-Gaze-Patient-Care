@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Local launch hub for the Eye Gaze Patient Care project."
+    />
+    <title>Eye Gaze Patient Care | Project Hub</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#modules">Skip to project modules</a>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Eye Gaze Patient Care project hub">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Eye Gaze <strong>Patient Care</strong></span>
+      </a>
+      <span class="local-label"><span class="status-dot"></span> Local workspace</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">PROJECT HUB / ALL MODULES</p>
+          <h1 id="hero-title">One place to start.<br /><span>Every gaze-care tool.</span></h1>
+          <p class="hero-description">
+            Open the browser apps, start local services, or copy a command for a
+            camera and research tool. Each module keeps its own runtime.
+          </p>
+          <a class="primary-link" href="#modules">
+            Explore modules <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <aside class="flow-card" aria-label="How the main services connect">
+          <div class="flow-heading">
+            <span class="eyebrow">CONNECTED WEB FLOW</span>
+            <span class="flow-live"><span class="status-dot"></span> Local services</span>
+          </div>
+          <div class="flow-row">
+            <span class="flow-node">GazePad</span><span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-node">Adaptive API</span><span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-node">Care team</span>
+          </div>
+          <div class="flow-row flow-secondary">
+            <span class="flow-node">B1 window service</span><span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-node">B1 detector</span><span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-node">Emergency Django</span>
+          </div>
+          <p class="flow-note">
+            Start the services from their cards below. The hub itself does not
+            start camera access or send patient data.
+          </p>
+        </aside>
+      </section>
+
+      <section class="notice" aria-label="Prototype safety notice">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <p>
+          <strong>Research prototypes.</strong> Not clinically validated and not
+          an emergency-response service. Use mock mode unless you have approval
+          and a safe test setup.
+        </p>
+        <a href="../README.md">Project notes <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section id="modules" class="modules-section" aria-labelledby="modules-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h2 id="modules-title">Project modules</h2>
+            <p class="section-subtitle">Open a running app or copy its local start command.</p>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Search modules</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="module-search" type="search" placeholder="Find a module..." autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter modules">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All modules</button>
+          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web apps & services</button>
+          <button class="filter-button" type="button" data-filter="desktop" aria-pressed="false">Desktop & research tools</button>
+        </div>
+        <p id="results-count" class="results-count" aria-live="polite"></p>
+
+        <div class="module-grid">
+          <article class="module-card feature-card" data-category="web" data-search="gaze pad patient communication dwell selection webcam mouse">
+            <div class="card-topline"><span class="module-icon icon-coral">GP</span><span class="module-kind">PATIENT INTERFACE</span></div>
+            <h3>GazePad</h3>
+            <p>Patient-facing gaze and dwell interface. Use mouse mode for a camera-free walkthrough.</p>
+            <div class="card-actions">
+              <a class="button button-dark" href="http://localhost:5173/?mock=1" target="_blank" rel="noopener noreferrer">Open demo <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="../components/adaptive-learning/gaze-pad/README.md" target="_blank" rel="noopener noreferrer">Setup guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/adaptive-learning/gaze-pad &amp;&amp; npm run dev</code>
+              <button class="copy-button" type="button" data-copy="cd components/adaptive-learning/gaze-pad && npm run dev" aria-label="Copy GazePad start command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card feature-card" data-category="web" data-search="caregiver dashboard predictions patient state heatmap mock live feedback">
+            <div class="card-topline"><span class="module-icon icon-lilac">CD</span><span class="module-kind">CARE TEAM</span></div>
+            <h3>Caregiver dashboard</h3>
+            <p>View requests, gaze patterns, adaptive suggestions, and care actions. Demo opens in mock mode.</p>
+            <div class="card-actions">
+              <a class="button button-dark" href="http://localhost:5174/?mock=1" target="_blank" rel="noopener noreferrer">Open demo <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="../components/adaptive-learning/caregiver-dashboard/README.md" target="_blank" rel="noopener noreferrer">Setup guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/adaptive-learning/caregiver-dashboard &amp;&amp; npm run dev</code>
+              <button class="copy-button" type="button" data-copy="cd components/adaptive-learning/caregiver-dashboard && npm run dev" aria-label="Copy caregiver dashboard start command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card" data-category="web" data-search="adaptive fastapi backend api docs predictions gaze requests windows">
+            <div class="card-topline"><span class="module-icon icon-blue">API</span><span class="module-kind">DATA & PREDICTION</span></div>
+            <h3>Adaptive API</h3>
+            <p>FastAPI service used by GazePad and the caregiver dashboard for requests, gaze, and adaptive insights.</p>
+            <div class="card-actions">
+              <a class="button button-outline" href="http://localhost:8000/docs" target="_blank" rel="noopener noreferrer">Open API docs <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="../components/adaptive-learning/backend/README.md" target="_blank" rel="noopener noreferrer">API guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/adaptive-learning/backend &amp;&amp; uvicorn app.main:app --reload --port 8000</code>
+              <button class="copy-button" type="button" data-copy="cd components/adaptive-learning/backend && uvicorn app.main:app --reload --port 8000" aria-label="Copy adaptive API start command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card" data-category="web" data-search="b1 server window ingest latest health emergency data">
+            <div class="card-topline"><span class="module-icon icon-green">B1</span><span class="module-kind">WINDOW BRIDGE</span></div>
+            <h3>B1 window service</h3>
+            <p>Receives GazePad's 10-second windows and serves them to the B1 detector.</p>
+            <div class="card-actions">
+              <a class="button button-outline" href="http://localhost:8100/status" target="_blank" rel="noopener noreferrer">Open service status <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="../components/adaptive-learning/b1-server/README.md" target="_blank" rel="noopener noreferrer">Service guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/adaptive-learning/b1-server &amp;&amp; node server.js</code>
+              <button class="copy-button" type="button" data-copy="cd components/adaptive-learning/b1-server && node server.js" aria-label="Copy B1 service start command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card" data-category="web" data-search="emergency django patient dashboard alert">
+            <div class="card-topline"><span class="module-icon icon-amber">ED</span><span class="module-kind">EMERGENCY PROTOTYPE</span></div>
+            <h3>Emergency dashboard</h3>
+            <p>Django patient/event dashboard. B1 predictions can be posted to its AI API route.</p>
+            <div class="card-actions">
+              <a class="button button-outline" href="http://localhost:8010/Eye_Gaze_App/" target="_blank" rel="noopener noreferrer">Open dashboard <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="../README.md" target="_blank" rel="noopener noreferrer">Setup guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/emergency-django &amp;&amp; python manage.py migrate &amp;&amp; python manage.py runserver 8010</code>
+              <button class="copy-button" type="button" data-copy="cd components/emergency-django && python manage.py migrate && python manage.py runserver 8010" aria-label="Copy emergency dashboard start command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card" data-category="desktop" data-search="integrated gaze communication webcam tobii mouse dwell speech emergency blink">
+            <div class="card-topline"><span class="module-icon icon-blue">GC</span><span class="module-kind">DESKTOP APP</span></div>
+            <h3>Integrated gaze communication</h3>
+            <p>Calibration, dwell-to-speech board, blink emergency demo, and session evaluation in one desktop app.</p>
+            <div class="card-actions">
+              <span class="platform-tag">Mouse mode needs no camera</span>
+              <a class="text-link" href="../components/gaze-communication/integrated-eye-gaze-system/README.md" target="_blank" rel="noopener noreferrer">App guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/gaze-communication/integrated-eye-gaze-system &amp;&amp; python run.py --source mouse</code>
+              <button class="copy-button" type="button" data-copy="cd components/gaze-communication/integrated-eye-gaze-system && python run.py --source mouse" aria-label="Copy integrated gaze app start command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card" data-category="desktop" data-search="face eye detector mediapipe haar webcam pipeline">
+            <div class="card-topline"><span class="module-icon icon-green">FE</span><span class="module-kind">CAMERA TOOL</span></div>
+            <h3>Face &amp; eye detection</h3>
+            <p>Standalone live eye-feature pipeline with MediaPipe or Haar detection and optional recording.</p>
+            <div class="card-actions">
+              <span class="platform-tag">Webcam required</span>
+              <a class="text-link" href="../components/gaze-communication/face-eye-detection/README.md" target="_blank" rel="noopener noreferrer">Tool guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/gaze-communication/face-eye-detection &amp;&amp; python scripts/run_live.py</code>
+              <button class="copy-button" type="button" data-copy="cd components/gaze-communication/face-eye-detection && python scripts/run_live.py" aria-label="Copy face and eye detector start command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card" data-category="desktop" data-search="calibration evaluation gaze mapping webcam participant csv">
+            <div class="card-topline"><span class="module-icon icon-lilac">CE</span><span class="module-kind">CALIBRATION</span></div>
+            <h3>Calibration &amp; evaluation</h3>
+            <p>Webcam calibration, gaze mapping, and evaluation scripts. Reports need participant-approved local datasets.</p>
+            <div class="card-actions">
+              <span class="platform-tag">Webcam / local data</span>
+              <a class="text-link" href="../components/gaze-communication/calibration-evaluation/README.md" target="_blank" rel="noopener noreferrer">Tool guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/gaze-communication/calibration-evaluation &amp;&amp; python calibration.py</code>
+              <button class="copy-button" type="button" data-copy="cd components/gaze-communication/calibration-evaluation && python calibration.py" aria-label="Copy calibration start command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card" data-category="desktop" data-search="calibration screen user profiles gaze prototype">
+            <div class="card-topline"><span class="module-icon icon-coral">CP</span><span class="module-kind">CALIBRATION PROTOTYPE</span></div>
+            <h3>Calibration profiles</h3>
+            <p>Standalone user-profile calibration screen with saved gaze mappings.</p>
+            <div class="card-actions">
+              <span class="platform-tag">Webcam required</span>
+              <a class="text-link" href="../components/gaze-communication/calibration-screen/README.md" target="_blank" rel="noopener noreferrer">Tool guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/gaze-communication/calibration-screen &amp;&amp; python "calibration screen mdp.py"</code>
+              <button class="copy-button" type="button" data-copy='cd components/gaze-communication/calibration-screen && python "calibration screen mdp.py"' aria-label="Copy calibration profiles start command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card" data-category="desktop" data-search="dwell button selection experiment gui">
+            <div class="card-topline"><span class="module-icon icon-amber">DW</span><span class="module-kind">DWELL TOOL</span></div>
+            <h3>Dwell &amp; button selection</h3>
+            <p>Standalone dwell GUI, experiment launcher, and result analysis tools.</p>
+            <div class="card-actions">
+              <span class="platform-tag">Mouse simulation available</span>
+              <a class="text-link" href="../components/gaze-communication/dwell-button-selection/README_interface_contract.md" target="_blank" rel="noopener noreferrer">Tool guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/gaze-communication/dwell-button-selection &amp;&amp; python launcher.py</code>
+              <button class="copy-button" type="button" data-copy="cd components/gaze-communication/dwell-button-selection && python launcher.py" aria-label="Copy dwell tool start command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card" data-category="desktop" data-search="emergency detector classifier demo synthetic b1">
+            <div class="card-topline"><span class="module-icon icon-coral">ED</span><span class="module-kind">EMERGENCY DETECTOR</span></div>
+            <h3>B1 emergency detector</h3>
+            <p>Run a synthetic classification demo or connect the detector to the local B1 service and Django API.</p>
+            <div class="card-actions">
+              <span class="platform-tag">macOS may need libomp</span>
+              <a class="text-link" href="../components/adaptive-learning/b1-emergency-detection/README.md" target="_blank" rel="noopener noreferrer">Detector guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/adaptive-learning/b1-emergency-detection &amp;&amp; python b1_emergency_detection.py demo</code>
+              <button class="copy-button" type="button" data-copy="cd components/adaptive-learning/b1-emergency-detection && python b1_emergency_detection.py demo" aria-label="Copy B1 detector demo command">Copy</button>
+            </div>
+          </article>
+
+          <article class="module-card" data-category="desktop" data-search="adaptive learning simulator research backend ward patient">
+            <div class="card-topline"><span class="module-icon icon-blue">AL</span><span class="module-kind">SIMULATOR &amp; RESEARCH</span></div>
+            <h3>Adaptive learning simulator</h3>
+            <p>Seed a local synthetic ward to explore adaptive predictions without real patient data.</p>
+            <div class="card-actions">
+              <span class="platform-tag">Synthetic data only</span>
+              <a class="text-link" href="../components/adaptive-learning/README_ADAPTIVE.md" target="_blank" rel="noopener noreferrer">Project guide</a>
+            </div>
+            <div class="command-row">
+              <code>cd components/adaptive-learning/backend &amp;&amp; python -m sim.ward seed</code>
+              <button class="copy-button" type="button" data-copy="cd components/adaptive-learning/backend && python -m sim.ward seed" aria-label="Copy adaptive simulator command">Copy</button>
+            </div>
+          </article>
+        </div>
+        <p id="empty-state" class="empty-state" hidden>No modules match that search. Try another term.</p>
+      </section>
+
+      <section class="connection-note" aria-labelledby="connection-title">
+        <div>
+          <p class="eyebrow">INTEGRATION NOTE</p>
+          <h2 id="connection-title">Connected where contracts exist.</h2>
+        </div>
+        <p>
+          GazePad sends gaze and requests to the adaptive API, and can send 10-second
+          windows to the B1 service. The B1 detector can post predictions to Django.
+          The integrated desktop app and research tools remain standalone; the hub
+          gives them one launch point but does not merge their databases or camera loops.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Eye Gaze Patient Care <span aria-hidden="true">/</span> Local project hub</span>
+      <a href="../README.md">Read the full project README</a>
+    </footer>
+    <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,6 +1,18 @@
 # Eye Gaze Patient Care
 
-This repository brings together the eye-gaze, adaptive-learning, and emergency-alert work from the contributing teams. It is a **monorepo**: the original components and frameworks are preserved as separate runnable applications and research modules. They are collected here, but are not yet wired together into one shared runtime or database.
+This repository brings together the eye-gaze, adaptive-learning, and emergency-alert work from the contributing teams. It is a **monorepo**: the original components and frameworks are preserved as separate runnable applications and research modules. The Project Hub provides one place to open the browser apps and find launch commands; it does not merge the components into one runtime or database.
+
+## Project Hub
+
+From the repository root, start the local hub:
+
+```bash
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+Open [http://127.0.0.1:8080/project-dashboard/](http://127.0.0.1:8080/project-dashboard/). It links to the web apps and API docs, and provides copyable commands and setup guides for the desktop and research tools. Start each component's service from its card before opening its app. The hub is local-only and does not start cameras or transmit patient data.
+
+The existing web flow is GazePad → FastAPI adaptive backend → caregiver dashboard, with an optional 10-second window path through the B1 service and B1 detector to the Django emergency API. The integrated desktop gaze app and research modules are still independent tools.
 
 ## Components
 
